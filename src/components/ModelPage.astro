@@ -27,6 +27,8 @@ const ui = t(locale);
 const { model, path } = Astro.props;
 
 const heroImg = MACHINE_IMAGES[model.image as keyof typeof MACHINE_IMAGES];
+const { video, cizim, raporlar } = model;
+const cizimImg = cizim && MACHINE_IMAGES[cizim.image as keyof typeof MACHINE_IMAGES];
 const breadcrumbs = [{ name: model.ad, path }];
 
 const jsonLd = [
@@ -52,7 +54,7 @@ const jsonLd = [
   <PageHero eyebrow={model.eyebrow} title={model.ad} lead={model.lead} breadcrumbs={breadcrumbs}>
     <Fragment slot="actions">
       <a href={waQuote(locale, model.waTopic)} class="btn btn--primary" target="_blank" rel="noopener">{ui.quoteBtn}</a>
-      <a href="#video" class="btn btn--outline pillar-ghost">{ui.modelVideoBtn}</a>
+      {model.video && <a href="#video" class="btn btn--outline pillar-ghost">{ui.modelVideoBtn}</a>}
     </Fragment>
     <Fragment slot="visual">
       <Image
@@ -91,24 +93,28 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- Video -->
-  <section class="section band-sunken" id="video">
-    <div class:list={['container', 'model-video-wrap', { 'model-video-wrap--dikey': model.video.dikey }]}>
-      <div class="model-video-text reveal">
-        <p class="eyebrow">{model.video.tur === 'demo' ? ui.modelDemoEyebrow : ui.modelPromoEyebrow}</p>
-        <h2>{model.ad} {ui.modelVideoBaslik}</h2>
-      </div>
-      <div class="reveal" style="--reveal-delay:.08s">
-        <VideoEmbed
-          src={model.video.src}
-          poster={model.video.poster}
-          tur={model.video.tur}
-          dikey={model.video.dikey}
-          label={`${model.ad} ${model.video.tur === 'demo' ? ui.modelDemoEyebrow : ui.modelPromoEyebrow}`}
-        />
-      </div>
-    </div>
-  </section>
+  <!-- Video (varsa) -->
+  {
+    video && (
+      <section class="section band-sunken" id="video">
+        <div class:list={['container', 'model-video-wrap', { 'model-video-wrap--dikey': video.dikey }]}>
+          <div class="model-video-text reveal">
+            <p class="eyebrow">{video.tur === 'demo' ? ui.modelDemoEyebrow : ui.modelPromoEyebrow}</p>
+            <h2>{model.ad} {ui.modelVideoBaslik}</h2>
+          </div>
+          <div class="reveal" style="--reveal-delay:.08s">
+            <VideoEmbed
+              src={video.src}
+              poster={video.poster}
+              tur={video.tur}
+              dikey={video.dikey}
+              label={`${model.ad} ${video.tur === 'demo' ? ui.modelDemoEyebrow : ui.modelPromoEyebrow}`}
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Teknik özellikler (varsa) -->
   {
@@ -130,6 +136,48 @@ const jsonLd = [
             </table>
           </div>
           {model.specNot && <p class="table-not reveal">{model.specNot}</p>}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Ürün genel bakış / ölçü çizimi (varsa) -->
+  {
+    cizim && cizimImg && (
+      <section class="section band-sunken" id="olculer">
+        <div class="container">
+          <p class="eyebrow reveal">{cizim.baslik}</p>
+          <figure class="model-cizim card reveal">
+            <Image src={cizimImg} alt={cizim.alt} widths={[640, 1131]} sizes="(max-width: 900px) 100vw, 62rem" quality={80} />
+            {cizim.not && <figcaption>{cizim.not}</figcaption>}
+          </figure>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Test raporları (varsa) -->
+  {
+    raporlar && (
+      <section class="section" id="raporlar">
+        <div class="container">
+          <p class="eyebrow reveal">{ui.modelRaporEyebrow}</p>
+          <h2 class="reveal">{ui.modelRaporBaslik}</h2>
+          <div class="rapor-grid">
+            {raporlar.map((r, i) => (
+              <article class="rapor-card card reveal" style={`--reveal-delay:${i * 0.07}s`}>
+                <span class="model-feat-icon">
+                  <Icon name="belge" size={22} />
+                </span>
+                <div class="rapor-body">
+                  <h3>{r.baslik}</h3>
+                  <p>{r.ozet}</p>
+                  <p class="mono-cap rapor-kunye">{r.kunye}</p>
+                  <a href={r.href} class="btn btn--outline" download>{ui.modelRaporIndir}</a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     )
@@ -205,6 +253,54 @@ const jsonLd = [
   .model-video-wrap--dikey {
     grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
     align-items: center;
+  }
+
+  .model-cizim {
+    margin: var(--sp-4) 0 0;
+    padding: var(--sp-5);
+    max-width: 62rem;
+    background: #fff;
+  }
+
+  .model-cizim :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .model-cizim figcaption {
+    margin-top: var(--sp-3);
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
+
+  .rapor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--sp-5);
+    margin-top: var(--sp-5);
+  }
+
+  .rapor-card {
+    display: flex;
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+    align-items: start;
+  }
+
+  .rapor-body h3 {
+    font-size: var(--text-md);
+    margin-bottom: var(--sp-2);
+  }
+
+  .rapor-body p {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .rapor-kunye {
+    margin: var(--sp-3) 0 var(--sp-4);
+    color: var(--ink-faint);
   }
 
   .model-spec-table th[scope='row'] {

@@ -72,6 +72,7 @@ export const MAKINE_GRUPLARI: readonly NavGroup[] = [
       { label: 'DMAX 1200', href: '/makineler/dmax/', desc: 'RGB renk + şekil · bant tipi' },
       { label: 'IDS', href: '/makineler/ids/', desc: 'Hassas kuruyemiş ayırıcı' },
       { label: 'VALOR 5', href: '/makineler/valor-5/', desc: 'X-Ray fındık ayırıcı' },
+      { label: 'VALOR 8', href: '/makineler/valor-8/', desc: 'X-Ray ayıklama · hafif ürünler' },
       {
         label: 'Ürün Kataloğu (PDF)',
         href: KATALOG.href,

@@ -24,6 +24,24 @@ export interface ModelVideo {
   dikey?: boolean;
 }
 
+export interface ModelCizim {
+  /** MACHINE_IMAGES anahtarı */
+  image: string;
+  alt: string;
+  baslik: string;
+  not?: string;
+}
+
+export interface ModelRapor {
+  baslik: string;
+  /** Raporda yazan gerçek sonuçlardan kısa özet */
+  ozet: string;
+  /** public/ altındaki PDF yolu */
+  href: string;
+  /** İndirme düğmesinde gösterilen künye (dil · tarih) */
+  kunye: string;
+}
+
 export interface MakineModeli {
   slug: string;
   ad: string;
@@ -38,7 +56,14 @@ export interface MakineModeli {
   ozellikler: ModelOzellik[];
   specs?: ModelSpec[];
   specNot?: string;
-  video: ModelVideo;
+  /** Tanıtım/demo videosu yoksa bölüm hiç basılmaz */
+  video?: ModelVideo;
+  /** Ürün genel bakış / ölçü çizimi (varsa) */
+  cizim?: ModelCizim;
+  /** İndirilebilir test raporları (varsa) */
+  raporlar?: ModelRapor[];
+  /** true: ürün kataloğu PDF'inde yer almıyor (katalog içindekiler listesinden düşer) */
+  katalogDisi?: boolean;
   sektorler: { label: string; href: string }[];
   waTopic: string;
 }
@@ -133,10 +158,66 @@ export const MODELLER: MakineModeli[] = [
     ],
     specNot: 'Değerler VALOR 5 için üretici verisidir; kapasite ürününüze ve uygulamanıza göre netleşir.',
     video: { src: '/videos/valor5-demo.mp4', poster: '/videos/valor5-poster.webp', tur: 'demo', dikey: true },
+    raporlar: [
+      {
+        baslik: 'İç Fındık Test Raporu — 1 Ton',
+        ozet: '1.000 kg iç fındık 21 dakikada işlendi (2,9 ton/saat). Kesim kontrolünde iç kusur oranı girişteki %10,99\'dan kabulde %6,55\'e, dış kusur oranı %3,71\'den %0,84\'e indi.',
+        href: '/raporlar/valor5-findik-test-raporu-1-ton.pdf',
+        kunye: 'PDF · Türkçe · 5 Aralık 2026',
+      },
+    ],
     sektorler: [
       { label: 'Kuruyemiş', href: '/sektorler/kuruyemis/' },
       { label: 'Antep Fıstığı', href: '/sektorler/antep-fistigi/' },
     ],
     waTopic: 'VALOR 5 X-Ray fındık ayırma makinesi',
+  },
+  {
+    slug: 'valor-8',
+    ad: 'VALOR 8',
+    eyebrow: 'Valor Serisi · Hafif Ürünler için X-Ray Ayıklama',
+    metaTitle: 'VALOR 8 X-Ray Ayıklama Makinesi | SAGE Makine',
+    metaDescription:
+      'VALOR 8 X-ray ayıklama makinesi: hafif ürünler için 600 mm bant, 2 - 2,5 m/s taşıma hızı. X-ray görüntüleme ve derin öğrenme ile iç kusur, böcek, çatlak ve yabancı madde tespiti.',
+    image: 'valor8',
+    imageAlt: 'VALOR 8 X-ray ayıklama makinesi',
+    lead: 'VALOR 8, yüksek çözünürlüklü X-ray görüntüleme teknolojisini derin öğrenme tabanlı yapay zekâ ile birleştirerek ürünün iç yapısını hassas şekilde kontrol eder.',
+    aciklama: [
+      'Hafif ürünler için optimize edilmiş 600 mm bant yapısı ve 2 - 2,5 m/s taşıma hızı sayesinde iç kusurları, böcekleri, çatlakları ve yabancı maddeleri yüksek doğrulukla tespit eder; kesintisiz ve kararlı ayıklama performansı sunar.',
+      'Hafif ürünlerde kararlı taşıma ve tutarlı görüntüleme sağlar. X-ray görüntülemeyi yapay zekâ algoritmalarıyla birleştirerek hızlı ve doğru kusur tespiti yapar.',
+    ],
+    ozellikler: [
+      { icon: 'bant', baslik: 'Hafif Ürünlere Özel Tasarım', text: 'Hafif ürünler için optimize edilmiştir; kararlı taşıma ve tutarlı görüntüleme performansı sunar.' },
+      { icon: 'xray', baslik: 'Yüksek Hassasiyetli X-Ray Kontrol', text: 'İç kusurları, böcekleri, çatlakları, yabancı maddeleri ve kalite sorunlarını yüksek doğrulukla tespit eder.' },
+      { icon: 'yazilim', baslik: 'Yapay Zekâ ile Akıllı Tanıma', text: 'X-ray görüntülemeyi yapay zekâ algoritmalarıyla birleştirerek hızlı ve doğru kusur tespiti sağlar.' },
+      { icon: 'kapasite', baslik: 'Yüksek Hızlı Kararlı İşleme', text: 'Hızlı analiz ve güvenilir ayıklama performansıyla kesintisiz çalışma sağlar.' },
+    ],
+    specs: [
+      { label: 'X-Ray Gücü', value: '320 W' },
+      { label: 'X-Işını Kaçağı', value: '< 0,2 µSv/saat (kalkansız)' },
+      { label: 'Ayırma Sistemi', value: '96 ejektör' },
+      { label: 'Bant Genişliği', value: '600 mm' },
+      { label: 'Tarama Genişliği', value: '460 mm' },
+      { label: 'Taşıma Hızı', value: '2 - 2,5 m/s' },
+      { label: 'Algoritma', value: 'Geleneksel + derin öğrenme' },
+      { label: 'Makine Ölçüsü', value: '2880 × 2250 × 1100 mm' },
+      { label: 'Besleyici Ölçüsü', value: '940 × 910 × 2020 mm' },
+      { label: 'Hava Basıncı', value: '0,6 MPa' },
+      { label: 'Güç Tüketimi', value: '4,5 kW' },
+      { label: 'Besleme', value: '220 V AC · 50 Hz' },
+    ],
+    specNot: 'Değerler VALOR 8 için üretici verisidir; kapasite ürününüze ve uygulamanıza göre netleşir.',
+    cizim: {
+      image: 'valor8Cizim',
+      alt: 'VALOR 8 yandan ve üstten teknik çizim, ölçüler milimetre cinsinden',
+      baslik: 'Ürün Genel Bakış',
+      not: 'Ölçüler milimetre cinsindendir; besleyici ünitesi dahil genel yerleşimi gösterir.',
+    },
+    katalogDisi: true,
+    sektorler: [
+      { label: 'Kuruyemiş', href: '/sektorler/kuruyemis/' },
+      { label: 'Antep Fıstığı', href: '/sektorler/antep-fistigi/' },
+    ],
+    waTopic: 'VALOR 8 X-Ray ayıklama makinesi',
   },
 ];

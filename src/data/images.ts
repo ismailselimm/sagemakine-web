@@ -12,6 +12,8 @@ import sectorPatates from '../assets/photos/sector-patates.png';
 import foodIncir from '../assets/photos/food-incir.png';
 
 import valor5 from '../assets/photos/machine-valor-5.jpg';
+import valor8 from '../assets/photos/machine-valor-8.jpg';
+import valor8Cizim from '../assets/photos/valor8-olcu-cizimi.jpg';
 import dmax from '../assets/photos/machine-dmax-bant.png';
 import havaBlogu from '../assets/photos/tech-hava-blogu.png';
 import heroBanner from '../assets/photos/hero-dmax-banner.png';
@@ -31,6 +33,8 @@ export const SECTOR_IMAGES: Record<string, ImageMetadata> = {
 /** Gerçek makine ve hat fotoğrafları — birden çok sayfada paylaşılır */
 export const MACHINE_IMAGES = {
   valor5,
+  valor8,
+  valor8Cizim,
   dmax,
   havaBlogu,
   heroBanner,

@@ -27,6 +27,7 @@ export const MAKINE_GRUPLARI_EN: readonly NavGroup[] = [
       { label: 'DMAX 1200', href: '/en/machines/dmax/', desc: 'RGB color + shape · belt-type' },
       { label: 'IDS', href: '/en/machines/ids/', desc: 'Precision nut sorter' },
       { label: 'VALOR 5', href: '/en/machines/valor-5/', desc: 'X-ray hazelnut sorter' },
+      { label: 'VALOR 8', href: '/en/machines/valor-8/', desc: 'X-ray sorter · lightweight products' },
       {
         label: 'Product Catalog (PDF)',
         href: KATALOG.href,

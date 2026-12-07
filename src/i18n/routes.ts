@@ -23,6 +23,7 @@ export const ROUTES: Record<string, { tr: string; en: string }> = {
   dmax: { tr: '/makineler/dmax/', en: '/en/machines/dmax/' },
   ids: { tr: '/makineler/ids/', en: '/en/machines/ids/' },
   valor5: { tr: '/makineler/valor-5/', en: '/en/machines/valor-5/' },
+  valor8: { tr: '/makineler/valor-8/', en: '/en/machines/valor-8/' },
   renk: { tr: '/renk-ayirma-makinesi/', en: '/en/color-sorter/' },
   xray: { tr: '/x-ray-gida-kontrol-makinesi/', en: '/en/x-ray-food-inspection/' },
   xrayDokme: { tr: '/x-ray-gida-kontrol-makinesi/dokme-urun/', en: '/en/x-ray-food-inspection/bulk-product/' },

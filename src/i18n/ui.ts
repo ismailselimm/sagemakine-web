@@ -107,6 +107,9 @@ const UI = {
     modelVideoBaslik: "İş Başında",
     modelSpecEyebrow: 'Teknik Özellikler',
     modelSpecBaslik: 'Teknik Veriler',
+    modelRaporEyebrow: 'Test Raporları',
+    modelRaporBaslik: 'Gerçek Üründe Test Sonuçları',
+    modelRaporIndir: 'PDF İndir',
     modelCtaTitle: 'Bu Model Sizin İçin mi?',
     modelCtaText: 'Ürününüzü ve kapasitenizi anlatın; bu modelin hattınıza uygunluğunu birlikte netleştirelim.',
 
@@ -229,6 +232,9 @@ const UI = {
     modelVideoBaslik: 'at Work',
     modelSpecEyebrow: 'Technical Specs',
     modelSpecBaslik: 'Technical Data',
+    modelRaporEyebrow: 'Test Reports',
+    modelRaporBaslik: 'Test Results on Real Product',
+    modelRaporIndir: 'Download PDF',
     modelCtaTitle: 'Is This the Right Model for You?',
     modelCtaText: "Tell us about your product and capacity; let's pin down whether this model fits your line together.",
 

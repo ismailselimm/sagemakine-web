@@ -27,7 +27,7 @@ const ui = t(locale);
 /* İçindekiler: hangi modellerin kataloğa girdiğini MODELLER söyler (ürün
    gerçeği), kısa rol satırını nav verisi verir. Nav'a eklenecek yeni bir
    /makineler/ linki listeye sızmasın diye eşleşme yol kümesiyle yapılır. */
-const modelYollari = new Set(MODELLER.map((m) => machinePath(locale, m.slug)));
+const modelYollari = new Set(MODELLER.filter((m) => !m.katalogDisi).map((m) => machinePath(locale, m.slug)));
 const modeller = (locale === 'en' ? MAKINE_GRUPLARI_EN : MAKINE_GRUPLARI)
   .flatMap((g) => g.items)
   .filter((i) => modelYollari.has(i.href));

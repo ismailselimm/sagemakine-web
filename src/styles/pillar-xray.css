@@ -92,10 +92,21 @@
   }
 
   /* ── Gerçek model kartı (X-ray pillar) ── */
-  .model-link-card {
+  .model-link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5);
     margin-top: var(--sp-6);
+  }
+
+  @media (max-width: 760px) {
+    .model-link-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .model-link-card {
     padding: var(--sp-6);
-    max-width: 42rem;
   }
 
   .model-link-body h3 {
