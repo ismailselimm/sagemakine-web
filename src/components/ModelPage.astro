@@ -183,8 +183,8 @@ const jsonLd = [
     )
   }
 
-  <!-- Ürün kataloğu -->
-  <KatalogBandi kompakt />
+  <!-- Ürün kataloğu (katalogda olmayan modelde "Bu model kataloğumuzda" yazmasın) -->
+  {!model.katalogDisi && <KatalogBandi kompakt />}
 
   <!-- İlgili sektörler -->
   <section class="section section--tight band-sunken">
