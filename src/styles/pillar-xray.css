@@ -94,7 +94,7 @@
   /* ── Gerçek model kartı (X-ray pillar) ── */
   .model-link-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     gap: var(--sp-5);
     margin-top: var(--sp-6);
   }

@@ -13,6 +13,9 @@ import foodIncir from '../assets/photos/food-incir.png';
 
 import valor5 from '../assets/photos/machine-valor-5.jpg';
 import valor8 from '../assets/photos/machine-valor-8.jpg';
+import valorMini from '../assets/photos/machine-valor-mini.jpg';
+import qmax from '../assets/photos/machine-qmax.jpg';
+import qmaxT from '../assets/photos/machine-qmax-t.jpg';
 import valor8Cizim from '../assets/photos/valor8-olcu-cizimi.jpg';
 import dmax from '../assets/photos/machine-dmax-bant.png';
 import havaBlogu from '../assets/photos/tech-hava-blogu.png';
@@ -34,6 +37,9 @@ export const SECTOR_IMAGES: Record<string, ImageMetadata> = {
 export const MACHINE_IMAGES = {
   valor5,
   valor8,
+  valorMini,
+  qmax,
+  qmaxT,
   valor8Cizim,
   dmax,
   havaBlogu,

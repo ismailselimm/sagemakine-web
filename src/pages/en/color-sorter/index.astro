@@ -12,7 +12,7 @@ import '../../../styles/pillar-renk.css';
 import { MACHINE_IMAGES } from '../../../data/images';
 import kameraImg from '../../../assets/photos/tech-kamera.png';
 
-const { dmax, havaBlogu, lineIds, linePanorama } = MACHINE_IMAGES;
+const { dmax, havaBlogu, lineIds, linePanorama, qmax, qmaxT } = MACHINE_IMAGES;
 
 const breadcrumbs = [{ name: 'Color Sorter Machines', path: '/en/color-sorter/' }];
 
@@ -152,8 +152,8 @@ const kusurlar = [
       <p class="eyebrow reveal">Our Models</p>
       <h2 class="reveal">Our Optical Sorting Machines</h2>
       <p class="sec-lead reveal">
-        On the color sorting side we have two real models: the belt-type DMAX and the precision
-        nut sorter IDS. We pin down the right one for your product together.
+        On the optical sorting side we have four models: the belt-type DMAX, the precision nut
+        sorter IDS, the four-class QMAX and the tomato-specific QMAX-T. We pin down the right one for your product together.
       </p>
       <div class="tip-grid">
         <a href="/en/machines/dmax/" class="tip-card card reveal">
@@ -184,6 +184,36 @@ const kusurlar = [
               <li><Icon name="check" size={15} /> Production tracking and analysis report</li>
             </ul>
             <span class="tip-link">Explore IDS <Icon name="arrow" size={15} /></span>
+          </div>
+        </a>
+        <a href="/en/machines/qmax/" class="tip-card card reveal">
+          <div class="tip-img">
+            <Image src={qmax} alt="QMAX four-class optical sorting machine" widths={[480, 760]} sizes="(max-width:900px) 100vw, 40vw" />
+          </div>
+          <div class="tip-body">
+            <h3>QMAX — Four-Class</h3>
+            <p>AI-assisted optical sorting; four-way sorting in a single pass, with 600 - 2400 mm scan width options.</p>
+            <ul>
+              <li><Icon name="check" size={15} /> Color, defect, foreign-material and shape detection</li>
+              <li><Icon name="check" size={15} /> Four-level simultaneous sorting</li>
+              <li><Icon name="check" size={15} /> Four scan width options</li>
+            </ul>
+            <span class="tip-link">Explore QMAX <Icon name="arrow" size={15} /></span>
+          </div>
+        </a>
+        <a href="/en/machines/qmax-t/" class="tip-card card reveal" style="--reveal-delay:.1s">
+          <div class="tip-img">
+            <Image src={qmaxT} alt="QMAX-T tomato optical sorting machine" widths={[480, 760]} sizes="(max-width:900px) 100vw, 40vw" />
+          </div>
+          <div class="tip-body">
+            <h3>QMAX-T — Tomato</h3>
+            <p>Optical sorting designed for tomato ripeness detection; AI recognizes ripeness and color differences.</p>
+            <ul>
+              <li><Icon name="check" size={15} /> Tomato-specific sorting model</li>
+              <li><Icon name="check" size={15} /> Multi-angle stable imaging</li>
+              <li><Icon name="check" size={15} /> Real-time detection and rejection</li>
+            </ul>
+            <span class="tip-link">Explore QMAX-T <Icon name="arrow" size={15} /></span>
           </div>
         </a>
       </div>

@@ -10,7 +10,7 @@ import { SITE, CONTACT, SECTORS } from '../../data/site';
 import { MACHINE_IMAGES } from '../../data/images';
 import kameraImg from '../../assets/photos/tech-kamera.png';
 
-const { dmax, havaBlogu, lineIds, linePanorama } = MACHINE_IMAGES;
+const { dmax, havaBlogu, lineIds, linePanorama, qmax, qmaxT } = MACHINE_IMAGES;
 import '../../styles/pillar-renk.css';
 
 const breadcrumbs = [{ name: 'Renk Ayırma Makineleri', path: '/renk-ayirma-makinesi/' }];
@@ -151,8 +151,8 @@ const kusurlar = [
       <p class="eyebrow reveal">Modellerimiz</p>
       <h2 class="reveal">Optik Ayıklama Makinelerimiz</h2>
       <p class="sec-lead reveal">
-        Renk ayırma tarafında iki gerçek modelimiz var: bant tipi DMAX ve hassas kuruyemiş
-        ayırıcısı IDS. Ürününüze göre doğru olanı birlikte netleştiririz.
+        Optik ayıklama tarafında dört modelimiz var: bant tipi DMAX, hassas kuruyemiş ayırıcısı IDS,
+        dört sınıflı QMAX ve domatese özel QMAX-T. Ürününüze göre doğru olanı birlikte netleştiririz.
       </p>
       <div class="tip-grid">
         <a href="/makineler/dmax/" class="tip-card card reveal">
@@ -183,6 +183,36 @@ const kusurlar = [
               <li><Icon name="check" size={15} /> Üretim takibi ve analiz raporu</li>
             </ul>
             <span class="tip-link">IDS'yi inceleyin <Icon name="arrow" size={15} /></span>
+          </div>
+        </a>
+        <a href="/makineler/qmax/" class="tip-card card reveal">
+          <div class="tip-img">
+            <Image src={qmax} alt="QMAX dört sınıflı optik ayıklama makinesi" widths={[480, 760]} sizes="(max-width:900px) 100vw, 40vw" />
+          </div>
+          <div class="tip-body">
+            <h3>QMAX — Dört Sınıflı</h3>
+            <p>Yapay zekâ destekli optik ayıklama; tek geçişte dört yönlü ayıklama, 600 - 2400 mm tarama genişliği seçenekleri.</p>
+            <ul>
+              <li><Icon name="check" size={15} /> Renk, kusur, yabancı madde ve şekil tespiti</li>
+              <li><Icon name="check" size={15} /> Dört seviyeli eş zamanlı ayıklama</li>
+              <li><Icon name="check" size={15} /> Dört farklı tarama genişliği</li>
+            </ul>
+            <span class="tip-link">QMAX'i inceleyin <Icon name="arrow" size={15} /></span>
+          </div>
+        </a>
+        <a href="/makineler/qmax-t/" class="tip-card card reveal" style="--reveal-delay:.1s">
+          <div class="tip-img">
+            <Image src={qmaxT} alt="QMAX-T domates optik ayıklama makinesi" widths={[480, 760]} sizes="(max-width:900px) 100vw, 40vw" />
+          </div>
+          <div class="tip-body">
+            <h3>QMAX-T — Domates</h3>
+            <p>Domates olgunluk tespiti için tasarlanmış optik ayıklama; olgunluk ve renk farklarını yapay zekâ ile tanır.</p>
+            <ul>
+              <li><Icon name="check" size={15} /> Domatese özel ayıklama modeli</li>
+              <li><Icon name="check" size={15} /> Çok açılı kararlı görüntüleme</li>
+              <li><Icon name="check" size={15} /> Gerçek zamanlı tespit ve atma</li>
+            </ul>
+            <span class="tip-link">QMAX-T'yi inceleyin <Icon name="arrow" size={15} /></span>
           </div>
         </a>
       </div>

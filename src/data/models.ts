@@ -62,7 +62,7 @@ export interface MakineModeli {
   cizim?: ModelCizim;
   /** İndirilebilir test raporları (varsa) */
   raporlar?: ModelRapor[];
-  /** true: ürün kataloğu PDF'inde yer almıyor (katalog içindekiler listesinden düşer) */
+  /** true: ürün kataloğu PDF'inde yer almıyor (katalog içindekiler listesinden düşer, model sayfasında katalog şeridi çıkmaz) */
   katalogDisi?: boolean;
   sektorler: { label: string; href: string }[];
   waTopic: string;
@@ -90,6 +90,7 @@ export const MODELLER: MakineModeli[] = [
       { icon: 'kapasite', baslik: 'Yüksek Hızlı Konveyör', text: 'Yüksek bant hızıyla tonajı düşürmeden sürekli ayıklama.' },
     ],
     video: { src: '/videos/dmax-tanitim.mp4', poster: '/videos/dmax-poster.webp', tur: 'promo' },
+    katalogDisi: true,
     sektorler: [
       { label: 'Kuru Meyve', href: '/sektorler/kuru-meyve/' },
       { label: 'Dondurulmuş Gıda (IQF)', href: '/sektorler/dondurulmus-gida-iqf/' },
@@ -213,11 +214,128 @@ export const MODELLER: MakineModeli[] = [
       baslik: 'Ürün Genel Bakış',
       not: 'Ölçüler milimetre cinsindendir; besleyici ünitesi dahil genel yerleşimi gösterir.',
     },
-    katalogDisi: true,
     sektorler: [
       { label: 'Kuruyemiş', href: '/sektorler/kuruyemis/' },
       { label: 'Antep Fıstığı', href: '/sektorler/antep-fistigi/' },
     ],
     waTopic: 'VALOR 8 X-Ray ayıklama makinesi',
+  },
+  {
+    slug: 'valor-mini',
+    ad: 'VALOR MINI',
+    eyebrow: 'Valor Serisi · Kompakt X-Ray Ayıklama',
+    metaTitle: 'VALOR MINI Kompakt X-Ray Ayıklama Makinesi | SAGE Makine',
+    metaDescription:
+      'VALOR MINI kompakt X-ray ayıklama makinesi: 300 mm bant, 2 - 2,5 m/s taşıma hızı, 56 ejektör. X-ray görüntüleme ve yapay zekâ ile küf, böcek, çatlak, kabuk ve yabancı madde tespiti.',
+    image: 'valorMini',
+    imageAlt: 'VALOR MINI kompakt X-ray ayıklama makinesi',
+    lead: 'VALOR MINI, tüm kontrol fonksiyonlarını bir arada sunan kompakt yapısıyla yer kazandıran, X-ray görüntülemeli bir ayıklama makinesidir.',
+    aciklama: [
+      'X-ray görüntüleme teknolojisiyle küf, böcek, çatlak, kabuk ve yabancı maddeleri tespit eder. Çok kaynaklı görüntülemeyi yapay zekâ algoritmalarıyla birleştirerek iç yapıyı doğru analiz eder.',
+      'Kompakt yapısı yer kazandırır ve üretim hattına kolay entegre olur. Dengeli doğruluk, verimlilik ve kesintisiz çalışmayla kararlı performans sunar.',
+      'Sistem, derin öğrenme teknolojisiyle ürün özelliklerini analiz eder ve farklı koşullara uyum sağlar; daha doğru tanıma ve kararlı ayıklama performansı sunar.',
+    ],
+    ozellikler: [
+      { icon: 'bant', baslik: 'Kompakt Tasarım', text: 'Kompakt yapısı tüm kontrol fonksiyonlarını bir arada sunar; yer kazandırır ve üretim hattına kolay entegre olur.' },
+      { icon: 'yazilim', baslik: 'Yapay Zekâ ile Akıllı Tanıma', text: 'Doğru iç yapı analizi için çok kaynaklı görüntülemeyi yapay zekâ algoritmalarıyla birleştirir.' },
+      { icon: 'xray', baslik: 'İç Kusur Tespiti', text: 'X-ray görüntüleme teknolojisiyle küf, böcek, çatlak, kabuk ve yabancı maddeleri tespit eder.' },
+      { icon: 'dogruluk', baslik: 'Esnek ve Verimli Çalışma', text: 'Dengeli doğruluk, verimlilik ve kesintisiz çalışma ile kararlı performans sunar.' },
+    ],
+    specs: [
+      { label: 'X-Ray Gücü', value: '320 W' },
+      { label: 'X-Işını Kaçağı', value: '< 0,2 µSv/saat (kalkansız)' },
+      { label: 'Ayırma Sistemi', value: '56 ejektör' },
+      { label: 'Bant Genişliği', value: '300 mm' },
+      { label: 'Tarama Genişliği', value: '350 mm' },
+      { label: 'Taşıma Hızı', value: '2 - 2,5 m/s' },
+      { label: 'Makine Ölçüsü', value: '2405 × 804 × 1882 mm' },
+      { label: 'Besleyici Ölçüsü', value: '940 × 910 × 2020 mm' },
+      { label: 'Hava Basıncı', value: '0,6 MPa' },
+      { label: 'Güç Tüketimi', value: '4,5 kW' },
+      { label: 'Besleme', value: '220 V AC · 50 Hz · 5 kW' },
+    ],
+    specNot: 'Değerler VALOR MINI için üretici verisidir; kapasite ürününüze ve uygulamanıza göre netleşir.',
+    sektorler: [
+      { label: 'X-Ray Gıda Kontrol', href: '/x-ray-gida-kontrol-makinesi/' },
+      { label: 'Kuruyemiş', href: '/sektorler/kuruyemis/' },
+    ],
+    waTopic: 'VALOR MINI X-Ray ayıklama makinesi',
+  },
+  {
+    slug: 'qmax',
+    ad: 'QMAX',
+    eyebrow: 'Dört Sınıflı Optik Ayıklama · Bant Tipi',
+    metaTitle: 'QMAX Dört Sınıflı Optik Ayıklama Makinesi | SAGE Makine',
+    metaDescription:
+      'QMAX dört sınıflı optik ayıklama makinesi: tek geçişte dört yönlü ayıklama, 600 - 2400 mm tarama genişliği seçenekleri, yapay zekâ destekli renk, kusur, yabancı madde ve şekil tespiti.',
+    image: 'qmax',
+    imageAlt: 'QMAX dört sınıflı optik ayıklama makinesi',
+    lead: 'QMAX, tek geçişte dört yönlü ayıklama yapan, yapay zekâ destekli bir optik ayıklama makinesidir. Tekrar eden işlemleri azaltır, verimliliği artırır.',
+    aciklama: [
+      'Yapay zekâ destekli ayıklama; renk farklarını, kusurları, yabancı maddeleri ve şekil farklılıklarını tespit eder. Tek geçişte dört yönlü ayıklama yaparak tekrar eden işlemleri azaltır.',
+      'Yüksek hızda çalışırken renk, doku ve yüzey detaylarını doğru şekilde yakalar. Endüstriyel yazılım; hızlı işleme, düşük gecikme, yüksek doğruluk ve kararlı ayıklama performansı sağlar.',
+      'Dört farklı tarama genişliğiyle sunulur: 600, 1200, 1800 ve 2400 mm. Genişlik arttıkça kamera sayısı da artar; hangi genişliğin hattınıza uyduğunu birlikte netleştiririz.',
+    ],
+    ozellikler: [
+      { icon: 'kapasite', baslik: 'Dört Seviyeli Eş Zamanlı Ayıklama', text: 'Tek geçişte dört yönlü ayıklama yapar; tekrar eden işlemleri azaltır, verimliliği artırır.' },
+      { icon: 'yazilim', baslik: 'Akıllı Tanıma', text: 'Yapay zekâ destekli ayıklama; renk farklarını, kusurları, yabancı maddeleri ve şekil farklılıklarını tespit eder.' },
+      { icon: 'kamera', baslik: 'Yüksek Hızlı Görüntüleme', text: 'Yüksek hızda çalışırken renk, doku ve yüzey detaylarını doğru şekilde yakalar.' },
+      { icon: 'dogruluk', baslik: 'Kararlı ve Verimli Çıktı', text: 'Endüstriyel yazılım; hızlı işleme, düşük gecikme, yüksek doğruluk ve kararlı ayıklama performansı sağlar.' },
+    ],
+    specs: [
+      { label: '600 mm tarama', value: 'Makine 4910 × 800 × 2115 mm · Besleyici 900 × 700 × 700 mm · 2 - 5 kamera' },
+      { label: '1200 mm tarama', value: 'Makine 4910 × 1400 × 2115 mm · Besleyici 900 × 1300 × 700 mm · 4 - 10 kamera' },
+      { label: '1800 mm tarama', value: 'Makine 4910 × 2000 × 2115 mm · Besleyici 900 × 1900 × 700 mm · 6 - 15 kamera' },
+      { label: '2400 mm tarama', value: 'Makine 4910 × 2600 × 2115 mm · Besleyici 900 × 2500 × 700 mm · 8 - 20 kamera' },
+      { label: 'Ayıklama Seviyesi', value: '4' },
+      { label: 'Algılama Açısı', value: '4' },
+      { label: 'Valf Grubu', value: '1 - 3' },
+      { label: 'Taşıma Hızı', value: '1 - 3 m/s' },
+      { label: 'Hava Basıncı', value: '0,6 MPa' },
+      { label: 'Hava Tüketimi', value: '1800 L/dk' },
+      { label: 'Güç Tüketimi', value: '7,5 kW' },
+      { label: 'Besleme', value: '220 V AC · 50 Hz · 8 kW' },
+    ],
+    specNot: 'Değerler QMAX için üretici verisidir; kapasite ürününüze ve uygulamanıza göre netleşir.',
+    sektorler: [{ label: 'Renk Ayırma Makineleri', href: '/renk-ayirma-makinesi/' }],
+    waTopic: 'QMAX dört sınıflı optik ayıklama makinesi',
+  },
+  {
+    slug: 'qmax-t',
+    ad: 'QMAX-T',
+    eyebrow: 'Domates Optik Ayıklama',
+    metaTitle: 'QMAX-T Domates Optik Ayıklama Makinesi | SAGE Makine',
+    metaDescription:
+      'QMAX-T domates optik ayıklama makinesi: 1200 mm tarama genişliği, 8 HD kamera, 48 solenoid valf. Domates olgunluk ve renk farklarını yapay zekâ ile tanır.',
+    image: 'qmaxT',
+    imageAlt: 'QMAX-T domates optik ayıklama makinesi',
+    lead: 'QMAX-T, domates olgunluk tespiti için tasarlanmış optik ayıklama makinesidir. Olgunluk ve renk farklılıklarını yapay zekâ algoritmalarıyla doğru şekilde tanımlar.',
+    aciklama: [
+      'Domates olgunluk tespiti için tasarlanmıştır; tutarlı ayıklama kalitesi sağlar. Olgunluk ve renk farklılıklarını yapay zekâ algoritmalarıyla doğru şekilde tanımlar.',
+      'Yüzey detaylarını birden fazla açıdan, minimum kör noktayla yakalar. Verimli üretim için gerçek zamanlı tespit ve atma sağlar.',
+    ],
+    ozellikler: [
+      { icon: 'dogruluk', baslik: 'Domatese Özel Ayıklama Modeli', text: 'Domates olgunluk tespiti için tasarlanmıştır; tutarlı ayıklama kalitesi sağlar.' },
+      { icon: 'kamera', baslik: 'Çok Açılı Kararlı Görüntüleme', text: 'Yüzey detaylarını birden fazla açıdan, minimum kör noktayla yakalar.' },
+      { icon: 'kapasite', baslik: 'Yüksek Hızlı Sürekli İşleme', text: 'Verimli üretim için gerçek zamanlı tespit ve atma sağlar.' },
+      { icon: 'yazilim', baslik: 'Yapay Zekâ ile Akıllı Tanıma', text: 'Olgunluk ve renk farklılıklarını yapay zekâ algoritmalarıyla doğru şekilde tanımlar.' },
+    ],
+    specs: [
+      { label: 'Tarama Genişliği', value: '1200 mm' },
+      { label: 'Çözünürlük', value: '0,125 - 0,5 px/mm' },
+      { label: 'HD Kamera', value: '8' },
+      { label: 'Algılama Açısı', value: '2' },
+      { label: 'Ayıklama Seviyesi', value: '3' },
+      { label: 'Ayırma Sistemi', value: '48 solenoid valf' },
+      { label: 'Taşıma Hızı', value: '2 m/s' },
+      { label: 'Makine Ölçüsü', value: '4910 × 1400 × 2115 mm' },
+      { label: 'Besleyici Ölçüsü', value: '900 × 1300 × 700 mm' },
+      { label: 'Hava Basıncı', value: '0,4 - 0,5 MPa' },
+      { label: 'Güç Tüketimi', value: '0,5 kW' },
+      { label: 'Besleme', value: '24 V DC · 0,55 kW' },
+    ],
+    specNot: 'Değerler QMAX-T için üretici verisidir; kapasite ürününüze ve uygulamanıza göre netleşir.',
+    sektorler: [{ label: 'Renk Ayırma Makineleri', href: '/renk-ayirma-makinesi/' }],
+    waTopic: 'QMAX-T domates optik ayıklama makinesi',
   },
 ];

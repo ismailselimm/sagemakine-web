@@ -43,8 +43,8 @@ const UI = {
 
     /* Katalog bandı */
     katEyebrow: 'Ürün Kataloğu',
-    katBaslik: 'Üç Makine, Tek Dosya',
-    katLead: `DMAX, IDS ve VALOR 5'in teknik verileri, ölçüleri ve kapasiteleri ${KATALOG_YIL} ürün kataloğumuzda. Hattınızı planlarken yanınızda olsun.`,
+    katBaslik: 'Tüm Modeller, Tek Dosya',
+    katLead: `Optik ve X-Ray ayıklama makinelerimizin teknik verileri, ölçüleri ve kapasiteleri ${KATALOG_YIL} ürün kataloğumuzda. Hattınızı planlarken yanınızda olsun.`,
     katIndir: 'Kataloğu İndir',
     katAc: 'Tarayıcıda açın',
     katSayfa: 'sayfa',
@@ -172,8 +172,8 @@ const UI = {
     ctaTopic: 'your machines',
 
     katEyebrow: 'Product Catalog',
-    katBaslik: 'Three Machines, One File',
-    katLead: `Technical data, dimensions and capacities for DMAX, IDS and VALOR 5 are in our ${KATALOG_YIL} product catalog. Keep it beside you while you plan your line.`,
+    katBaslik: 'Every Model, One File',
+    katLead: `Technical data, dimensions and capacities for our optical and X-ray sorting machines are in our ${KATALOG_YIL} product catalog. Keep it beside you while you plan your line.`,
     katIndir: 'Download the Catalog',
     katAc: 'Open in browser',
     katSayfa: 'pages',

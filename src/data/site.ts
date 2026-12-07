@@ -48,7 +48,7 @@ export const KATALOG = {
   href: '/katalog.pdf',
   /** İndirilen dosyanın diske kaydedileceği ad */
   indirAdi: `SAGE-Makine-Urun-Katalogu-${KATALOG_YIL}.pdf`,
-  sayfa: 14,
+  sayfa: 11,
 } as const;
 
 /** Nav öğesi — `download` verilirse link dosyayı bu adla indirir */
@@ -73,10 +73,13 @@ export const MAKINE_GRUPLARI: readonly NavGroup[] = [
       { label: 'IDS', href: '/makineler/ids/', desc: 'Hassas kuruyemiş ayırıcı' },
       { label: 'VALOR 5', href: '/makineler/valor-5/', desc: 'X-Ray fındık ayırıcı' },
       { label: 'VALOR 8', href: '/makineler/valor-8/', desc: 'X-Ray ayıklama · hafif ürünler' },
+      { label: 'VALOR MINI', href: '/makineler/valor-mini/', desc: 'Kompakt X-Ray ayıklama' },
+      { label: 'QMAX', href: '/makineler/qmax/', desc: 'Dört sınıflı optik ayıklama' },
+      { label: 'QMAX-T', href: '/makineler/qmax-t/', desc: 'Domates optik ayıklama' },
       {
         label: 'Ürün Kataloğu (PDF)',
         href: KATALOG.href,
-        desc: `Üç modelin teknik sayfaları · ${KATALOG.sayfa} sayfa`,
+        desc: `Tüm modellerin teknik sayfaları · ${KATALOG.sayfa} sayfa`,
         download: KATALOG.indirAdi,
       },
     ],
