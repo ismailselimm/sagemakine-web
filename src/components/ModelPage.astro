@@ -3,13 +3,14 @@
  * Gerçek makine modeli sayfası şablonu — /makineler/[model]/ (TR) ve
  * /en/machines/[model]/ (EN) tarafından paylaşılır. Veri: MODELLER / MODELLER_EN.
  */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
 import CtaBand from './CtaBand.astro';
 import Icon from './Icon.astro';
 import VideoEmbed from './VideoEmbed.astro';
 import KatalogBandi from './KatalogBandi.astro';
+import Lightbox from './Lightbox.astro';
 import { SITE } from '../data/site';
 import { MACHINE_IMAGES, TEST_IMAGES } from '../data/images';
 import { waQuote } from '../data/en/site';
@@ -30,6 +31,17 @@ const heroImg = MACHINE_IMAGES[model.image as keyof typeof MACHINE_IMAGES];
 const { video, cizim, raporlar, testGaleri } = model;
 const cizimImg = cizim && MACHINE_IMAGES[cizim.image as keyof typeof MACHINE_IMAGES];
 const breadcrumbs = [{ name: model.ad, path }];
+
+// Test kareleri: lightbox orijinal jpg yerine ~1600px webp açar (href = JS'siz yedek)
+const testKareler = await Promise.all(
+  (testGaleri?.gorseller ?? [])
+    .filter((g) => TEST_IMAGES[g.image])
+    .map(async (g) => {
+      const img = TEST_IMAGES[g.image];
+      const buyuk = await getImage({ src: img, width: Math.min(img.width, 1600), format: 'webp', quality: 80 });
+      return { alt: g.alt, img, buyuk: buyuk.src };
+    }),
+);
 
 const jsonLd = [
   {
@@ -183,7 +195,7 @@ const jsonLd = [
     )
   }
 
-  <!-- Test görselleri (varsa): kare tıklanınca tam boy açılır -->
+  <!-- Test görselleri (varsa): kare tıklanınca lightbox açılır -->
   {
     testGaleri && (
       <section class="section band-sunken" id="test-gorselleri">
@@ -203,18 +215,14 @@ const jsonLd = [
                 />
               </div>
             )}
-            {testGaleri.gorseller.map((g) => {
-              const img = TEST_IMAGES[g.image];
-              return (
-                img && (
-                  <a class="test-galeri__kare reveal" href={img.src} target="_blank" rel="noopener">
-                    <Image src={img} alt={g.alt} widths={[320, 640]} sizes="(max-width: 600px) 50vw, 16rem" quality={78} />
-                  </a>
-                )
-              );
-            })}
+            {testKareler.map((k) => (
+              <a class="test-galeri__kare reveal" href={k.img.src} target="_blank" rel="noopener" data-lightbox={k.buyuk}>
+                <Image src={k.img} alt={k.alt} widths={[320, 640]} sizes="(max-width: 600px) 50vw, 16rem" quality={78} />
+              </a>
+            ))}
           </div>
         </div>
+        <Lightbox label={ui.modelTestBaslik} kapat={ui.modelTestKapat} onceki={ui.modelTestOnceki} sonraki={ui.modelTestSonraki} />
       </section>
     )
   }

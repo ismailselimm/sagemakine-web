@@ -113,6 +113,9 @@ const UI = {
     modelTestEyebrow: 'Test Görselleri',
     modelTestBaslik: 'Testten Kareler',
     modelTestVideo: 'UV ışık altında test videosu',
+    modelTestKapat: 'Kapat',
+    modelTestOnceki: 'Önceki görsel',
+    modelTestSonraki: 'Sonraki görsel',
     modelCtaTitle: 'Bu Model Sizin İçin mi?',
     modelCtaText: 'Ürününüzü ve kapasitenizi anlatın; bu modelin hattınıza uygunluğunu birlikte netleştirelim.',
 
@@ -241,6 +244,9 @@ const UI = {
     modelTestEyebrow: 'Test Images',
     modelTestBaslik: 'Frames from the Test',
     modelTestVideo: 'Test video under UV light',
+    modelTestKapat: 'Close',
+    modelTestOnceki: 'Previous image',
+    modelTestSonraki: 'Next image',
     modelCtaTitle: 'Is This the Right Model for You?',
     modelCtaText: "Tell us about your product and capacity; let's pin down whether this model fits your line together.",
 
