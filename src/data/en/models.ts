@@ -2,7 +2,7 @@
  * EN makine modelleri — /en/machines/[model]/ sayfalarını besler.
  * TR karşılığı: src/data/models.ts (görsel/video ortak).
  */
-import type { MakineModeli } from '../models';
+import { valor5TestGorselleri, type MakineModeli } from '../models';
 
 export const MODELLER_EN: MakineModeli[] = [
   {
@@ -109,6 +109,11 @@ export const MODELLER_EN: MakineModeli[] = [
         kunye: 'PDF · English · 5 December 2026',
       },
     ],
+    testGaleri: {
+      not: 'Frames from the hazelnut test: kernels are checked one by one under UV light.',
+      video: { src: '/videos/valor5-uv-test.mp4', poster: '/videos/valor5-uv-test-poster.webp', tur: 'demo', dikey: true },
+      gorseller: valor5TestGorselleri('VALOR 5 hazelnut test, kernels under UV light'),
+    },
     sektorler: [
       { label: 'Nuts', href: '/en/industries/nuts/' },
       { label: 'Pistachio', href: '/en/industries/pistachio/' },

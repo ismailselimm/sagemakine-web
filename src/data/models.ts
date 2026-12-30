@@ -32,6 +32,15 @@ export interface ModelCizim {
   not?: string;
 }
 
+export interface ModelTestGaleri {
+  /** Galerinin üstündeki tek cümlelik açıklama */
+  not: string;
+  /** Testten video (varsa); public/videos/ altında */
+  video?: ModelVideo;
+  /** TEST_IMAGES anahtarları (dosya adı, uzantısız) + alt metin */
+  gorseller: { image: string; alt: string }[];
+}
+
 export interface ModelRapor {
   baslik: string;
   /** Raporda yazan gerçek sonuçlardan kısa özet */
@@ -62,11 +71,20 @@ export interface MakineModeli {
   cizim?: ModelCizim;
   /** İndirilebilir test raporları (varsa) */
   raporlar?: ModelRapor[];
+  /** Testten fotoğraf ve video galerisi (varsa) */
+  testGaleri?: ModelTestGaleri;
   /** true: ürün kataloğu PDF'inde yer almıyor (katalog içindekiler listesinden düşer, model sayfasında katalog şeridi çıkmaz) */
   katalogDisi?: boolean;
   sektorler: { label: string; href: string }[];
   waTopic: string;
 }
+
+/** VALOR 5 test galerisi: 14 kare, TR ve EN aynı dosyaları kullanır */
+export const valor5TestGorselleri = (alt: string) =>
+  Array.from({ length: 14 }, (_, i) => {
+    const no = String(i + 1).padStart(2, '0');
+    return { image: `valor5-test-${no}`, alt: `${alt} (${i + 1}/14)` };
+  });
 
 export const MODELLER: MakineModeli[] = [
   {
@@ -167,6 +185,11 @@ export const MODELLER: MakineModeli[] = [
         kunye: 'PDF · Türkçe · 5 Aralık 2026',
       },
     ],
+    testGaleri: {
+      not: 'Fındık testinden kareler: taneler UV ışık altında tek tek kontrol ediliyor.',
+      video: { src: '/videos/valor5-uv-test.mp4', poster: '/videos/valor5-uv-test-poster.webp', tur: 'demo', dikey: true },
+      gorseller: valor5TestGorselleri('VALOR 5 fındık testi, UV ışık altında fındık taneleri'),
+    },
     sektorler: [
       { label: 'Kuruyemiş', href: '/sektorler/kuruyemis/' },
       { label: 'Antep Fıstığı', href: '/sektorler/antep-fistigi/' },

@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
 import VideoEmbed from './VideoEmbed.astro';
 import KatalogBandi from './KatalogBandi.astro';
 import { SITE } from '../data/site';
-import { MACHINE_IMAGES } from '../data/images';
+import { MACHINE_IMAGES, TEST_IMAGES } from '../data/images';
 import { waQuote } from '../data/en/site';
 import { asLocale } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -27,7 +27,7 @@ const ui = t(locale);
 const { model, path } = Astro.props;
 
 const heroImg = MACHINE_IMAGES[model.image as keyof typeof MACHINE_IMAGES];
-const { video, cizim, raporlar } = model;
+const { video, cizim, raporlar, testGaleri } = model;
 const cizimImg = cizim && MACHINE_IMAGES[cizim.image as keyof typeof MACHINE_IMAGES];
 const breadcrumbs = [{ name: model.ad, path }];
 
@@ -183,6 +183,42 @@ const jsonLd = [
     )
   }
 
+  <!-- Test görselleri (varsa): kare tıklanınca tam boy açılır -->
+  {
+    testGaleri && (
+      <section class="section band-sunken" id="test-gorselleri">
+        <div class="container">
+          <p class="eyebrow reveal">{ui.modelTestEyebrow}</p>
+          <h2 class="reveal">{ui.modelTestBaslik}</h2>
+          <p class="test-galeri-not reveal">{testGaleri.not}</p>
+          <div class="test-galeri">
+            {testGaleri.video && (
+              <div class="test-galeri__video reveal">
+                <VideoEmbed
+                  src={testGaleri.video.src}
+                  poster={testGaleri.video.poster}
+                  tur={testGaleri.video.tur}
+                  dikey={testGaleri.video.dikey}
+                  label={`${model.ad} ${ui.modelTestVideo}`}
+                />
+              </div>
+            )}
+            {testGaleri.gorseller.map((g) => {
+              const img = TEST_IMAGES[g.image];
+              return (
+                img && (
+                  <a class="test-galeri__kare reveal" href={img.src} target="_blank" rel="noopener">
+                    <Image src={img} alt={g.alt} widths={[320, 640]} sizes="(max-width: 600px) 50vw, 16rem" quality={78} />
+                  </a>
+                )
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <!-- Ürün kataloğu (katalogda olmayan modelde "Bu model kataloğumuzda" yazmasın) -->
   {!model.katalogDisi && <KatalogBandi kompakt />}
 
@@ -301,6 +337,54 @@ const jsonLd = [
   .rapor-kunye {
     margin: var(--sp-3) 0 var(--sp-4);
     color: var(--ink-faint);
+  }
+
+  .test-galeri-not {
+    margin-top: var(--sp-2);
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+
+  .test-galeri {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr));
+    gap: var(--sp-3);
+    margin-top: var(--sp-5);
+  }
+
+  .test-galeri__video {
+    grid-row: span 2;
+  }
+
+  .test-galeri__video :global(.video-embed) {
+    margin: 0;
+    height: 100%;
+  }
+
+  .test-galeri__kare {
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--navy-800);
+  }
+
+  .test-galeri__kare :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .test-galeri__kare:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .test-galeri__kare :global(img) {
+      transition: none;
+    }
   }
 
   .model-spec-table th[scope='row'] {

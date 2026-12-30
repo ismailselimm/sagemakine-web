@@ -47,3 +47,10 @@ export const MACHINE_IMAGES = {
   lineIds,
   linePanorama,
 } satisfies Record<string, ImageMetadata>;
+
+/** Model test galerileri: src/assets/photos/<model>-test/*.jpg, anahtar = dosya adı (uzantısız) */
+export const TEST_IMAGES: Record<string, ImageMetadata> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<ImageMetadata>('../assets/photos/*-test/*.jpg', { eager: true, import: 'default' }),
+  ).map(([yol, img]) => [yol.split('/').pop()!.replace(/\.jpg$/, ''), img]),
+);
